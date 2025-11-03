@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro</title>
+<style>
+body{font-family: Arial, sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#eef2f7}
+.card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:360px}
+input{width:100%;padding:8px;margin:6px 0;border-radius:4px;border:1px solid #ccc}
+button{width:100%;padding:10px;border:none;border-radius:4px;background:#28a745;color:#fff}
+.flash{padding:8px;border-radius:4px;margin-bottom:10px}
+.flash.success{background:#d4edda;color:#155724}
+.flash.danger{background:#f8d7da;color:#721c24}
+.flash.info{background:#d1ecf1;color:#0c5460}
+.flash.warning{background:#fff3cd;color:#856404}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Cadastro</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+<div class="flash {{category}}">{{ msg }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="post">
+<label for="nome">Nome</label>
+<input id="nome" name="nome" type="text" required value="{{ nome|default('') }}">
+
+<label for="email">E‑mail</label>
+<input id="email" name="email" type="email" required value="{{ email|default('') }}">
+
+<label for="senha">Senha</label>
+<input id="senha" name="senha" type="password" required>
+
+<label for="curso">Curso (campo extra)</label>
+<input id="curso" name="curso" type="text" value="{{ curso|default('') }}" placeholder="Ex: Informática">
+
+<button type="submit">Cadastrar</button>
+</form>
+
+<div style="margin-top:10px;text-align:center">
+<a href="{{ url_for('login') }}">Voltar ao login</a>
+</div>
+</div>
+</body>
+</html>
