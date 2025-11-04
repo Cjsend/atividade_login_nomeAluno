@@ -1,52 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cadastro</title>
-<style>
-body{font-family: Arial, sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#eef2f7}
-.card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:360px}
-input{width:100%;padding:8px;margin:6px 0;border-radius:4px;border:1px solid #ccc}
-button{width:100%;padding:10px;border:none;border-radius:4px;background:#28a745;color:#fff}
-.flash{padding:8px;border-radius:4px;margin-bottom:10px}
-.flash.success{background:#d4edda;color:#155724}
-.flash.danger{background:#f8d7da;color:#721c24}
-.flash.info{background:#d1ecf1;color:#0c5460}
-.flash.warning{background:#fff3cd;color:#856404}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="card">
-<h2>Cadastro</h2>
-
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category, msg in messages %}
-<div class="flash {{category}}">{{ msg }}</div>
-{% endfor %}
-{% endif %}
-{% endwith %}
-
-<form method="post">
-<label for="nome">Nome</label>
-<input id="nome" name="nome" type="text" required value="{{ nome|default('') }}">
-
-<label for="email">E‑mail</label>
-<input id="email" name="email" type="email" required value="{{ email|default('') }}">
-
-<label for="senha">Senha</label>
-<input id="senha" name="senha" type="password" required>
-
-<label for="curso">Curso (campo extra)</label>
-<input id="curso" name="curso" type="text" value="{{ curso|default('') }}" placeholder="Ex: Informática">
-
-<button type="submit">Cadastrar</button>
-</form>
-
-<div style="margin-top:10px;text-align:center">
-<a href="{{ url_for('login') }}">Voltar ao login</a>
-</div>
-</div>
+    <div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+        <div class="login-container">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h2 class="mb-0">Cadastro</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="nome" name="nome" required 
+                                   placeholder="Digite seu nome completo">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="email" name="email" required 
+                                   placeholder="seu@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password" class="form-control" id="senha" name="senha" required 
+                                   placeholder="Crie uma senha segura">
+                            <div class="form-text">A senha deve ter pelo menos 6 caracteres.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="curso" class="form-label">Curso</label>
+                            <select class="form-select" id="curso" name="curso" required>
+                                <option value="" selected disabled>Selecione seu curso</option>
+                                <option value="Informática">Informática</option>
+                                <option value="Administração">Administração</option>
+                                <option value="Engenharia">Engenharia</option>
+                                <option value="Medicina">Medicina</option>
+                                <option value="Direito">Direito</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cidade" class="form-label">Cidade</label>
+                            <input type="text" class="form-control" id="cidade" name="cidade" required 
+                                   placeholder="Sua cidade">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2 mb-3 fw-bold">
+                            Cadastrar
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Já tem uma conta? 
+                            <a href="{{ url_for('login') }}" class="text-success text-decoration-none fw-bold">
+                                Faça login
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
